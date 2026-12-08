@@ -58,4 +58,5 @@ Then open http://localhost:5173. (The page loads `data/profile.json` with `fetch
 - Content: `data/profile.json`
 - Colors, fonts, spacing: the variables at the top of `assets/css/styles.css`
 - Photo: replace `assets/img/jay.jpg`
+- After editing `styles.css` or `main.js`, bump the `?v=` number on their links in `index.html` so visitors don't get a stale cached copy next to the new page (not needed for `profile.json` changes: it is always fetched fresh).
 - Résumé button: not shown right now. Drop a PDF in the repo and set `basics.resume` to its path (for example `"assets/resume.pdf"`) and a Résumé button appears in the Contact section.
