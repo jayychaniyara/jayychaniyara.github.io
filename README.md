@@ -43,7 +43,7 @@ Only those five files are read. The export also contains private data (messages,
 
 ## Projects
 
-The **Selected work** section combines the curated entries in `profile.json` with your public GitHub repos, fetched live in the browser (cached for an hour). New non-fork repos appear automatically. Hide any repo by adding its name to `github.exclude`.
+The **Personal projects** section combines the curated entries in `profile.json` with your public GitHub repos, fetched live in the browser (cached for an hour). New non-fork repos appear automatically. Hide any repo by adding its name to `github.exclude`.
 
 ## Run locally
 

@@ -6,7 +6,7 @@
   <title>Jay Chaniyara · Software Engineer</title>
   <meta name="description" content="Jay Chaniyara is a full-stack software engineer in Vadodara, India, building scalable web applications with Angular, .NET Core, SQL Server and Azure.">
   <meta name="author" content="Jay Chaniyara">
-  <meta name="theme-color" content="#0a0b0f">
+  <meta name="theme-color" content="#0c0c10">
   <link rel="canonical" href="https://jayychaniyara.github.io/">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
@@ -42,23 +42,23 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"></div>
-  <div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="grid"></i><i class="grain"></i></div>
+  <div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="dots"></i><i class="grain"></i></div>
   <div class="spotlight" aria-hidden="true"></div>
 
   <header class="nav">
     <div class="nav-inner">
-      <a class="logo" href="#top" aria-label="Jay Chaniyara, home">Jay<span>.</span></a>
+      <a class="logo" href="#top" aria-label="Jay Chaniyara, home"><span class="mark">JC</span><span class="logo-text">Jay Chaniyara</span></a>
       <nav class="links" id="menu" aria-label="Primary">
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#work">Work</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#projects">Projects</a>
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -78,26 +78,26 @@
   <main id="main">
     <!-- HERO -->
     <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true"><i class="slab"></i><i class="slab s2"></i></div>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="chip rise" style="--i:0"><span class="pulse"></span><span data-bind="label">Software Engineer at Globant</span><span class="sep">·</span><span data-bind="locationShort">Vadodara, India</span></p>
-          <h1 class="display rise" style="--i:1"><span data-bind="firstName">Jay</span> <em class="grad" data-bind="lastName">Chaniyara</em></h1>
-          <p class="lead rise" style="--i:2" data-bind="tagline">I design and build scalable web applications, from Angular interfaces to .NET Core services and the databases behind them.</p>
-          <div class="cta rise" style="--i:3">
-            <a class="btn btn-primary" href="#work">View my work <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="btn btn-ghost" href="#contact">Get in touch</a>
+          <p class="pill rise" style="--i:0"><span class="pulse"></span><span data-bind="label">Software Engineer at Globant</span><span class="sep">·</span><span data-bind="locationShort">Vadodara, India</span></p>
+          <h1 class="display rise" style="--i:1"><span data-bind="firstName">Jay</span><span class="grad" data-bind="lastName">Chaniyara</span></h1>
+          <p class="role rise" style="--i:2" data-bind="role">Full-Stack Software Engineer</p>
+          <p class="lead rise" style="--i:3" data-bind="tagline">I design and build scalable web applications, from Angular interfaces to .NET Core services and the databases behind them.</p>
+          <div class="cta rise" style="--i:4">
+            <a class="btn btn-primary" href="#contact">Get in touch <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+            <ul class="socials" id="heroSocial" aria-label="Social links"></ul>
           </div>
-          <dl class="stats rise" style="--i:4" id="stats"></dl>
         </div>
 
-        <figure class="portrait rise" style="--i:2">
-          <div class="ring" aria-hidden="true"></div>
-          <img src="assets/img/jay.jpg" alt="Portrait of Jay Chaniyara" fetchpriority="high">
-          <span class="tag t1"></span><span class="tag t2"></span><span class="tag t3"></span>
-        </figure>
+        <div class="stage rise" style="--i:2" id="stage">
+          <svg class="orbit" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/></svg>
+          <div class="photo"><img src="assets/img/jay.jpg" alt="Portrait of Jay Chaniyara" fetchpriority="high"></div>
+          <div class="chips" id="orbitChips" aria-hidden="true"></div>
+          <div class="xp"><b id="xpYears">4+</b><span>Years of<br>experience</span></div>
+        </div>
       </div>
-
-      <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
     </section>
 
     <!-- ABOUT -->
@@ -119,18 +119,18 @@
       </div>
     </section>
 
-    <!-- SKILLS -->
-    <section class="section" id="skills">
+    <!-- TECH STACK -->
+    <section class="section" id="stack">
       <div class="container">
-        <header class="sec-head reveal"><span class="idx">03</span><h2 class="h2">Tools of the <em>trade</em></h2></header>
+        <header class="sec-head reveal"><span class="idx">03</span><h2 class="h2">My tech <em>stack</em></h2></header>
         <div class="skills-grid" id="skillsGrid"></div>
       </div>
     </section>
 
-    <!-- WORK -->
-    <section class="section" id="work">
+    <!-- PERSONAL PROJECTS -->
+    <section class="section" id="projects">
       <div class="container">
-        <header class="sec-head reveal"><span class="idx">04</span><h2 class="h2">Selected <em>work</em></h2></header>
+        <header class="sec-head reveal"><span class="idx">04</span><h2 class="h2">Personal <em>projects</em></h2></header>
         <div class="projects" id="projectsGrid"></div>
       </div>
     </section>
@@ -147,9 +147,9 @@
     <section class="section contact" id="contact">
       <div class="container">
         <div class="card spot cta-card reveal">
+          <i class="deco d1" aria-hidden="true"></i><i class="deco d2" aria-hidden="true"></i>
           <span class="idx">06 · Contact</span>
-          <h2 class="display-2">Let's build something <em class="grad">worth shipping.</em></h2>
-          <p class="lead">Have a project, a role or just a question about Angular and .NET? My inbox is open.</p>
+          <h2 class="display-2">Let's build something <em>worth shipping.</em></h2>
           <div class="cta">
             <a class="btn btn-primary" id="mailBtn" href="mailto:chaniyarajaykumar@gmail.com">Say hello</a>
             <button class="btn btn-ghost" id="copyMail" type="button">Copy email</button>

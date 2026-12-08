@@ -5,6 +5,7 @@
   "basics": {
     "name": "Jay Chaniyara",
     "label": "Software Engineer at Globant",
+    "role": "Full-Stack Software Engineer",
     "tagline": "I design and build scalable web applications, from Angular interfaces to .NET Core services and the databases behind them.",
     "summary": [
       "I'm a results-driven, detail-oriented full-stack engineer with 4+ years of experience building scalable web applications. My home turf is Angular, .NET Core, MVC, Web API and SQL Server.",
@@ -15,11 +16,13 @@
     "email": "chaniyarajaykumar@gmail.com",
     "avatar": "assets/img/jay.jpg",
     "resume": null,
-    "focus": ["Angular", ".NET Core", "Azure"],
+    "focus": ["Angular", "TypeScript", "JavaScript", "React", "C#", ".NET Core", "ASP.NET Core", "Web API", "SQL Server", "MongoDB", "Node.js", "Azure", "Docker", "RabbitMQ"],
     "interests": ["Robotics (ROBOCON 2017–18)"],
     "links": {
       "github": "https://github.com/jayychaniyara",
-      "linkedin": "https://www.linkedin.com/in/jayychaniyara/"
+      "linkedin": "https://www.linkedin.com/in/jayychaniyara/",
+      "instagram": "https://www.instagram.com/jayychaniyara/",
+      "youtube": "https://www.youtube.com/@jay.chaniyara"
     }
   },
   "experience": [
@@ -163,6 +166,14 @@
       "tags": ["React", "Vite", "Node.js", "Solidity", "IPFS", "MongoDB"],
       "repo": "https://github.com/jayychaniyara/BlockStore",
       "demo": "https://jayychaniyara.github.io/BlockStore/"
+    },
+    {
+      "name": "Portfolio Website",
+      "kind": "Personal website",
+      "description": "My earlier personal portfolio: a modern, responsive site built with React and deployed with GitHub Actions, showcasing my profile, skills and projects with smooth animations.",
+      "tags": ["React", "TypeScript", "GitHub Actions"],
+      "repo": "https://github.com/jayychaniyara/Jay-Chaniyara-Portfolio",
+      "demo": "https://jayychaniyara.github.io/Jay-Chaniyara-Portfolio/"
     }
   ],
   "github": {
