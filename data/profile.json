@@ -1,0 +1,172 @@
+{
+  "site": {
+    "url": "https://jayychaniyara.github.io/"
+  },
+  "basics": {
+    "name": "Jay Chaniyara",
+    "label": "Software Engineer at Globant",
+    "tagline": "I design and build scalable web applications, from Angular interfaces to .NET Core services and the databases behind them.",
+    "summary": [
+      "I'm a results-driven, detail-oriented full-stack engineer with 4+ years of experience building scalable web applications. My home turf is Angular, .NET Core, MVC, Web API and SQL Server.",
+      "I enjoy debugging hard problems, working across product, design and QA, and shipping software that feels as good to use as it is to maintain. Lately I've been exploring AI-driven solutions to make applications more efficient and automated.",
+      "Before software, I built autonomous robots at ROBOCON 2017–18 and a handful of college robotics events. It taught me to solve problems under pressure and to work as a team."
+    ],
+    "location": "Vadodara, Gujarat, India",
+    "email": "chaniyarajaykumar@gmail.com",
+    "avatar": "assets/img/jay.jpg",
+    "resume": null,
+    "focus": ["Angular", ".NET Core", "Azure"],
+    "interests": ["Robotics (ROBOCON 2017–18)"],
+    "links": {
+      "github": "https://github.com/jayychaniyara",
+      "linkedin": "https://www.linkedin.com/in/jayychaniyara/"
+    }
+  },
+  "experience": [
+    {
+      "title": "SSR – Software Engineer",
+      "company": "Globant",
+      "start": "2026-03",
+      "end": null,
+      "type": "work",
+      "tags": ["Angular", ".NET Core", "Web API", "SQL Server", "MongoDB", "CI/CD", "AI"],
+      "highlights": [
+        "Contributing to development with Angular, .NET Core, Web APIs, SQL Server, MongoDB and cloud-based services.",
+        "Exploring and integrating AI-driven solutions to improve application efficiency, automation and user experience.",
+        "Collaborating with cross-functional teams to build secure, maintainable and high-performance enterprise applications.",
+        "Working on performance optimization, feature enhancements, debugging and engineering best practices.",
+        "Working with modern workflows including Git, CI/CD pipelines, Agile methodologies and automated testing."
+      ]
+    },
+    {
+      "title": "Software Engineer",
+      "company": "Civica India",
+      "start": "2024-10",
+      "end": "2026-03",
+      "type": "work",
+      "tags": ["Angular", "MVC", ".NET Core", "Web API", "SQL Server"],
+      "highlights": [
+        "Led the design and development of new features for EDU-domain web applications, extending functionality for their users.",
+        "Built scalable modules with Angular, MVC, .NET Core, Web API and SQL Server.",
+        "Worked with product, design and QA to keep the experience seamless across platforms.",
+        "Triaged and resolved production issues, protecting system stability and minimizing downtime.",
+        "Contributed to architecture and refactoring work that improved maintainability, performance and scalability."
+      ]
+    },
+    {
+      "title": "Junior Software Engineer",
+      "company": "Civica India",
+      "start": "2022-10",
+      "end": "2024-09",
+      "type": "work",
+      "tags": ["Angular", ".NET Core", "Web API", "SQL Server"],
+      "highlights": [
+        "Helped design and build features for web applications in the EDU domain.",
+        "Partnered with senior developers to debug high-priority issues and cut downtime.",
+        "Worked across Angular, .NET Core, Web API and SQL Server on both frontend and backend components.",
+        "Took part in unit testing, code reviews and documentation.",
+        "Helped optimize database queries and application performance."
+      ]
+    },
+    {
+      "title": "Graduate Trainee",
+      "company": "Civica India",
+      "start": "2022-07",
+      "end": "2022-10",
+      "type": "work",
+      "tags": ["ASP.NET", "ASP.NET Core", "Web API", "Angular", "SQL Server"],
+      "highlights": [
+        "Completed Civica's Horizon training program covering ASP.NET, ASP.NET Core, Web API, Angular and SQL Server.",
+        "Built practical projects to apply the theory, with code available on GitHub.",
+        "Gained proficiency in unit testing and repository management.",
+        "Developed professional communication skills, including formal email writing.",
+        "Collaborated on team projects using agile methodologies."
+      ]
+    },
+    {
+      "title": "Software Developer Trainee",
+      "company": "Rishabh Software",
+      "start": "2022-01",
+      "end": "2022-07",
+      "type": "work",
+      "tags": ["Angular", "Node.js", "Express", "MongoDB"],
+      "highlights": [
+        "Completed a MEAN-stack internship building full-stack applications with Angular, MongoDB, Express and Node.js.",
+        "Built and deployed several practice projects across the Angular frontend and Node.js backend.",
+        "Designed RESTful APIs with Express.js and integrated them with MongoDB.",
+        "Learned Git, agile development and collaborative coding practices."
+      ]
+    },
+    {
+      "title": "Robocon Member",
+      "company": "Asia-Pacific Broadcasting Union",
+      "start": "2017-07",
+      "end": "2018-03",
+      "type": "activity",
+      "tags": ["Microcontrollers", "Bluetooth", "Sensors", "Circuit design"],
+      "highlights": [
+        "Key member of the college team at Robocon, an international robotics competition, working on autonomous robots.",
+        "Programmed microcontrollers for Bluetooth-enabled devices and sensors, with precise readings and real-time adjustments.",
+        "Designed analog and digital circuits for reliable hardware-software communication.",
+        "Integrated distance, temperature and motion sensors to improve the robot's decision-making.",
+        "Debugged hardware and software issues under time pressure during the contest."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.E. in Information Technology",
+      "school": "Vadodara Institute of Engineering",
+      "start": null,
+      "end": "2021",
+      "highlights": [
+        "Robocon 2017–18 participant: autonomous Bluetooth-enabled robots (Asia-Pacific Broadcasting Union).",
+        "Robotics events: PRAKARSH, TECHKSHETRA, FOOTPRINT."
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Microsoft Azure Fundamentals (AZ-900)",
+      "issuer": "Microsoft",
+      "url": "https://learn.microsoft.com/en-in/users/jaychaniyara-2876/credentials/bcd64a9c909b29c3"
+    },
+    {
+      "title": "MongoDB Basics (M001)",
+      "issuer": "MongoDB",
+      "url": "https://university.mongodb.com/course_completion/f0ed98d8-f738-4a3c-9ae9-7565d16aff9a"
+    },
+    {
+      "title": "C# (Basic)",
+      "issuer": "HackerRank",
+      "url": "https://www.hackerrank.com/certificates/0081eb2f9fe5"
+    },
+    {
+      "title": "SQL (Basic)",
+      "issuer": "HackerRank",
+      "url": "https://www.hackerrank.com/certificates/799972866cbc"
+    }
+  ],
+  "skills": [
+    { "group": "Frontend", "items": ["Angular", "TypeScript", "JavaScript", "React", "HTML", "CSS", "Bootstrap", "jQuery"] },
+    { "group": "Backend", "items": ["ASP.NET Core", "MVC", "Web API", "RESTful APIs", "Microservices", "Node.js", "Express"] },
+    { "group": "Databases", "items": ["SQL Server", "MongoDB"] },
+    { "group": "Cloud & tooling", "items": ["Azure", "Azure DevOps", "Docker", "RabbitMQ", "Git", "CI/CD", "Postman", "Playwright"] },
+    { "group": "Practices", "items": ["Agile / Scrum", "xUnit", "SOLID", "OOP", "Clean Code", "Design Patterns"] },
+    { "group": "Strengths & focus", "items": ["Debugging", "Problem solving", "Performance tuning", "Team collaboration", "AI-driven solutions"] }
+  ],
+  "projects": [
+    {
+      "name": "BlockStore",
+      "kind": "Decentralized file storage",
+      "description": "A decentralized web app for securely storing and managing files on blockchain and IPFS, built for privacy, transparency and full user control over data.",
+      "tags": ["React", "Vite", "Node.js", "Solidity", "IPFS", "MongoDB"],
+      "repo": "https://github.com/jayychaniyara/BlockStore",
+      "demo": "https://jayychaniyara.github.io/BlockStore/"
+    }
+  ],
+  "github": {
+    "username": "jayychaniyara",
+    "exclude": ["Jay-Chaniyara-Portfolio", "jayychaniyara.github.io", "jayychaniyara"]
+  }
+}

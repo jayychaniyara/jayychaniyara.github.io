@@ -1,0 +1,9 @@
+node_modules/
+.claude/
+.DS_Store
+
+# LinkedIn exports contain private data (messages, connections, ...). Never commit them.
+linkedin-export/
+*.zip
+Basic_LinkedInDataExport*/
+Complete_LinkedInDataExport*/

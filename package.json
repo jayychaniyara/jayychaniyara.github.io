@@ -1,0 +1,12 @@
+{
+  "name": "jayychaniyara.github.io",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Jay Chaniyara's personal portfolio, rendered from data/profile.json.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "sync": "node scripts/import-linkedin.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
