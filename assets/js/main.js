@@ -171,40 +171,81 @@
 
   const bulletList = (items) => el('ul', { class: 'bul' }, items.map((t) => el('li', {}, t)));
 
+  // Consecutive roles at the same company collapse into one card (a career path, not three separate jobs).
+  function groupRoles(jobs) {
+    const groups = [];
+    jobs.forEach((j) => {
+      const last = groups[groups.length - 1];
+      if (last && last.company === j.company && last.type === (j.type || 'work')) last.roles.push(j);
+      else groups.push({ company: j.company, type: j.type || 'work', location: j.location, roles: [j] });
+    });
+    return groups;
+  }
+
+  let uid = 0;
+  const roleBody = (j, { open }) => {
+    const hl = j.highlights || [];
+    // an open role previews two bullets; a role inside the accordion already is the "show more", so it lists everything
+    const head = open ? hl.slice(0, 2) : hl;
+    const tail = open ? hl.slice(2) : [];
+    let more = null;
+    let toggle = null;
+    if (tail.length) {
+      const id = `more-${uid++}`;
+      const label = el('span', {}, `Show ${tail.length} more`);
+      more = el('div', { class: 'more', id }, el('div', {}, bulletList(tail)));
+      toggle = el('button', {
+        class: 'toggle', type: 'button', 'aria-expanded': 'false', 'aria-controls': id,
+        onclick: () => {
+          const isOpen = more.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+          label.textContent = isOpen ? 'Show less' : `Show ${tail.length} more`;
+        },
+      }, label, icon('chevron', 14));
+    }
+    return [head.length ? bulletList(head) : null, more, toggle,
+      (j.tags || []).length ? el('ul', { class: 'tags' }, j.tags.map((t) => el('li', {}, t))) : null];
+  };
+
+  // The newest role is shown open; earlier roles at the same company fold into an accordion.
+  const openRole = (j, current, activity) => el('div', { class: 'role' },
+    el('div', { class: 'role-head' },
+      el('h3', {}, j.title),
+      current && el('span', { class: 'badge' }, 'Current'),
+      activity && el('span', { class: 'badge alt' }, 'Beyond code'),
+      el('span', { class: 'role-when' }, period(j.start, j.end))),
+    ...roleBody(j, { open: true }));
+
+  function foldedRole(j) {
+    const id = `fold-${uid++}`;
+    const panel = el('div', { class: 'more', id }, el('div', {}, ...roleBody(j, { open: false })));
+    const head = el('button', {
+      class: 'role-head', type: 'button', 'aria-expanded': 'false', 'aria-controls': id,
+      onclick: () => {
+        const isOpen = panel.classList.toggle('open');
+        head.setAttribute('aria-expanded', String(isOpen));
+      },
+    }, el('span', { class: 'role-title' }, j.title), el('span', { class: 'role-when' }, period(j.start, j.end)), icon('chevron', 16));
+    return el('div', { class: 'role' }, head, panel);
+  }
+
   function renderExperience(p) {
-    const jobs = p.experience || [];
-    $('#timeline').replaceChildren(...jobs.map((j, i) => {
-      const current = !j.end && j.type !== 'activity';
-      const hl = j.highlights || [];
-      const head = hl.slice(0, 2);
-      const tail = hl.slice(2);
-
-      let more = null;
-      let toggle = null;
-      if (tail.length) {
-        const id = `job-more-${i}`;
-        const label = el('span', {}, `Show ${tail.length} more`);
-        more = el('div', { class: 'more', id }, el('div', {}, bulletList(tail)));
-        toggle = el('button', {
-          class: 'toggle', type: 'button', 'aria-expanded': 'false', 'aria-controls': id,
-          onclick: () => {
-            const open = more.classList.toggle('open');
-            toggle.setAttribute('aria-expanded', String(open));
-            label.textContent = open ? 'Show less' : `Show ${tail.length} more`;
-          },
-        }, label, icon('chevron', 14));
-      }
-
+    const groups = groupRoles(p.experience || []);
+    $('#timeline').replaceChildren(...groups.map((g, i) => {
+      const activity = g.type === 'activity';
+      const current = !g.roles[0].end && !activity;
+      const newest = g.roles[0];
+      const oldest = g.roles[g.roles.length - 1];
+      const span = period(oldest.start, newest.end);
       return el('article', { class: `job reveal${current ? ' current' : ''}`, style: `--d:${Math.min(i, 3) * 0.06}s` },
-        el('div', { class: 'when' }, el('b', {}, j.company), period(j.start, j.end), j.location && el('span', { class: 'loc' }, j.location)),
+        el('div', { class: 'when' },
+          el('b', {}, g.company), span,
+          g.roles.length > 1 && el('span', { class: 'loc' }, `${g.roles.length} roles`),
+          g.location && el('span', { class: 'loc' }, g.location)),
         el('div', { class: 'rail', 'aria-hidden': 'true' }, el('i')),
         el('div', { class: 'card spot' },
-          el('div', { class: 'job-head' },
-            el('h3', {}, j.title),
-            current && el('span', { class: 'badge' }, 'Current'),
-            j.type === 'activity' && el('span', { class: 'badge alt' }, 'Beyond code')),
-          bulletList(head), more, toggle,
-          (j.tags || []).length ? el('ul', { class: 'tags' }, j.tags.map((t) => el('li', {}, t))) : null));
+          openRole(newest, current, activity),
+          ...g.roles.slice(1).map(foldedRole)));
     }));
   }
 
@@ -379,9 +420,12 @@
 
   function initScrollEffects() {
     let ticking = false;
+    const bar = $('.progress');
     const update = () => {
       const max = document.documentElement.scrollHeight - innerHeight;
-      root.style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0);
+      bar.style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0);
+      // back in the hero: no section is active
+      if (scrollY < innerHeight * 0.3) $$('.links a[aria-current]').forEach((a) => a.removeAttribute('aria-current'));
       ticking = false;
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
@@ -398,16 +442,28 @@
     links.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
   }
 
+  // The hero's float / orbit / ring animations only run while the hero is on screen.
+  function initStagePause() {
+    const stage = $('#stage');
+    if (!stage) return;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) stage.removeAttribute('data-paused');
+      else stage.setAttribute('data-paused', '');
+    }).observe(stage);
+  }
+
   function initPointer() {
     let raf = 0;
     let tiltEl = null;
+    // custom properties live on the elements that use them, so a pointer move restyles one node, not the whole page
+    const glow = $('.spotlight');
     const resetTilt = (node) => { node.style.setProperty('--rx', '0deg'); node.style.setProperty('--ry', '0deg'); };
     document.addEventListener('pointermove', (e) => {
       if (raf) return;
       raf = requestAnimationFrame(() => {
         raf = 0;
-        root.style.setProperty('--cx', `${e.clientX}px`);
-        root.style.setProperty('--cy', `${e.clientY}px`);
+        glow.style.setProperty('--cx', `${e.clientX}px`);
+        glow.style.setProperty('--cy', `${e.clientY}px`);
 
         const card = e.target.closest?.('.spot');
         if (card) {
@@ -449,6 +505,7 @@
     initTheme();
     initMenu();
     initPointer();
+    initStagePause();
 
     let profile;
     try {

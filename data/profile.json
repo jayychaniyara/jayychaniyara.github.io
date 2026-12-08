@@ -152,11 +152,9 @@
   ],
   "skills": [
     { "group": "Frontend", "items": ["Angular", "TypeScript", "JavaScript", "React", "HTML", "CSS", "Bootstrap", "jQuery"] },
-    { "group": "Backend", "items": ["ASP.NET Core", "MVC", "Web API", "RESTful APIs", "Microservices", "Node.js", "Express"] },
-    { "group": "Databases", "items": ["SQL Server", "MongoDB"] },
+    { "group": "Backend & data", "items": ["ASP.NET Core", "MVC", "Web API", "RESTful APIs", "Microservices", "Node.js", "Express", "SQL Server", "MongoDB"] },
     { "group": "Cloud & tooling", "items": ["Azure", "Azure DevOps", "Docker", "RabbitMQ", "Git", "CI/CD", "Postman", "Playwright"] },
-    { "group": "Practices", "items": ["Agile / Scrum", "xUnit", "SOLID", "OOP", "Clean Code", "Design Patterns"] },
-    { "group": "Strengths & focus", "items": ["Debugging", "Problem solving", "Performance tuning", "Team collaboration", "AI-driven solutions"] }
+    { "group": "Practices & strengths", "items": ["Agile / Scrum", "xUnit", "SOLID", "OOP", "Clean Code", "Design Patterns", "Debugging", "Problem solving", "Performance tuning", "Team collaboration", "AI-driven solutions"] }
   ],
   "projects": [
     {
